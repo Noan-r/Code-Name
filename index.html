@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenames Online</title>
+    <link rel="icon" type="image/x-icon" href="logo.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Écran de connexion -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo-container">
+                    <img src="logo.ico" alt="Logo" class="game-logo">
+                </div>
+                <h1>Codenames Online</h1>
+                <div class="login-form">
+                    <input type="text" id="player-name" placeholder="Votre nom" maxlength="20">
+                    <input type="text" id="room-code" placeholder="Code de la salle (optionnel)">
+                    <button id="join-room-btn">Rejoindre une salle</button>
+                    <button id="create-room-btn">Créer une nouvelle salle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran de salle d'attente -->
+        <div id="lobby-screen" class="screen">
+            <div class="lobby-container">
+                <div class="lobby-header">
+                    <h2>Salle: <span id="current-room-code"></span></h2>
+                    <button id="back-to-home-btn" class="back-btn">← Retour à l'accueil</button>
+                </div>
+                <div class="players-section">
+                    <h3>Joueurs connectés (<span id="player-count">0</span>)</h3>
+                    <div id="players-list"></div>
+                    
+                    <div class="role-selection" id="role-selection">
+                        <h4>Choisir votre rôle</h4>
+                        <div class="role-options">
+                            <div class="team-section">
+                                <h5 class="red">Équipe Rouge</h5>
+                                <button class="role-btn" data-team="red" data-role="spymaster">Espion Rouge</button>
+                                <button class="role-btn" data-team="red" data-role="agent">Agent Rouge</button>
+                            </div>
+                            <div class="team-section">
+                                <h5 class="blue">Équipe Bleue</h5>
+                                <button class="role-btn" data-team="blue" data-role="spymaster">Espion Bleu</button>
+                                <button class="role-btn" data-team="blue" data-role="agent">Agent Bleu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-settings">
+                    <h3>Paramètres du jeu</h3>
+                    <div class="setting-group">
+                        <label>Proposez jusqu'à 3 mots (un mot par champ) :</label>
+                        <div class="trio-words-row">
+                            <input type="text" id="word1" class="word-input" placeholder="Mot 1" maxlength="20">
+                            <input type="text" id="word2" class="word-input" placeholder="Mot 2" maxlength="20">
+                            <input type="text" id="word3" class="word-input" placeholder="Mot 3" maxlength="20">
+                            <button id="submit-words-btn" class="submit-words">Proposer</button>
+                            <button id="reset-words-btn" class="reset-words" type="button">Réinitialiser</button>
+                        </div>
+                        <small id="words-feedback" class="words-feedback"></small>
+                    </div>
+                    <div class="game-master-controls" id="game-master-controls">
+                        <button id="start-game-btn" disabled>Commencer la partie</button>
+                    </div>
+                    
+                    <div class="role-selection" id="game-master-role-selection">
+                        <h4>Choisir votre rôle (Maître de partie)</h4>
+                        <div class="role-options">
+                            <div class="team-section">
+                                <h5 class="red">Équipe Rouge</h5>
+                                <button class="role-btn" data-team="red" data-role="spymaster">Espion Rouge</button>
+                                <button class="role-btn" data-team="red" data-role="agent">Agent Rouge</button>
+                            </div>
+                            <div class="team-section">
+                                <h5 class="blue">Équipe Bleue</h5>
+                                <button class="role-btn" data-team="blue" data-role="spymaster">Espion Bleu</button>
+                                <button class="role-btn" data-team="blue" data-role="agent">Agent Bleu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran de jeu -->
+        <div id="game-screen" class="screen">
+            <div class="scores-header">
+                <div class="team red-team" id="red-team-score">
+                    <span class="team-name">Équipe Rouge</span>
+                    <span class="team-score" id="red-score">0</span>
+                </div>
+                <div class="team blue-team" id="blue-team-score">
+                    <span class="team-name">Équipe Bleue</span>
+                    <span class="team-score" id="blue-score">0</span>
+                </div>
+            </div>
+
+            <div class="current-turn-display">
+                <span id="current-team">Tour de l'équipe Rouge</span>
+            </div>
+
+            <div class="game-board">
+                <div id="words-grid"></div>
+            </div>
+
+            <div class="game-controls">
+                <div id="player-view" class="player-section">
+                    <div class="clue-section">
+                        <h3>Indice actuel</h3>
+                        <div class="current-clue">
+                            <span id="clue-word">-</span>
+                            <span id="clue-number">-</span>
+                        </div>
+                    </div>
+                    <div id="clue-form-container"></div>
+                    
+                    <div class="action-buttons">
+                        <button id="end-turn-btn">Terminer le tour</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran de fin de partie -->
+        <div id="game-over-screen" class="screen">
+            <div class="game-over-container">
+                <h2 id="winner-message">L'équipe Rouge a gagné !</h2>
+                <div class="final-scores">
+                    <div class="score-item">
+                        <span class="team-name red">Équipe Rouge</span>
+                        <span class="score" id="final-red-score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="team-name blue">Équipe Bleue</span>
+                        <span class="score" id="final-blue-score">0</span>
+                    </div>
+                </div>
+                <button id="play-again-btn">Rejouer</button>
+                <button id="back-to-lobby-btn">Retour au lobby</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
